@@ -5,26 +5,44 @@ import { getOrgByUserEmail } from '../../../lib/demoContent';
 import { loadAssignments, getAssignmentsForTeacher } from '../../../lib/reviewAssignments';
 
 const StatCard = ({ icon, label, value, tone = 'neutral' }) => {
-  const toneClass = {
-    neutral: 'text-foreground',
-    success: 'text-success',
-    warning: 'text-warning',
-    info: 'text-primary',
-  }[tone] || 'text-foreground';
-  const bgClass = {
-    neutral: 'bg-muted/30',
-    success: 'bg-success/10',
-    warning: 'bg-warning/10',
-    info: 'bg-primary/10',
-  }[tone] || 'bg-muted/30';
+  const toneClasses = {
+    neutral: {
+      text: 'text-foreground',
+      ring: 'ring-muted',
+      grad: 'from-muted/40 via-muted/20 to-transparent',
+    },
+    success: {
+      text: 'text-success',
+      ring: 'ring-success/20',
+      grad: 'from-emerald-500/15 via-emerald-400/10 to-transparent',
+    },
+    warning: {
+      text: 'text-warning',
+      ring: 'ring-warning/20',
+      grad: 'from-amber-500/15 via-amber-400/10 to-transparent',
+    },
+    info: {
+      text: 'text-primary',
+      ring: 'ring-primary/20',
+      grad: 'from-blue-500/15 via-blue-400/10 to-transparent',
+    },
+  }[tone] || {
+    text: 'text-foreground',
+    ring: 'ring-muted',
+    grad: 'from-muted/40 via-muted/20 to-transparent',
+  };
+
   return (
-    <div className={`rounded-lg border border-border p-4 ${bgClass}`}>
-      <div className="flex items-center justify-between">
+    <div className={`relative overflow-hidden rounded-xl border border-border p-4 bg-card hover:shadow-lg transition-transform duration-200 hover:-translate-y-0.5`}> 
+      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${toneClasses.grad}`} />
+      <div className="relative flex items-center justify-between">
         <div>
-          <div className="text-xs text-muted-foreground">{label}</div>
-          <div className={`text-2xl font-bold ${toneClass}`}>{value}</div>
+          <div className="text-xs text-muted-foreground tracking-wide">{label}</div>
+          <div className={`text-3xl font-extrabold ${toneClasses.text} drop-shadow-sm leading-tight`}>{value}</div>
         </div>
-        <Icon name={icon} size={22} className={toneClass} />
+        <div className={`h-10 w-10 rounded-full grid place-items-center bg-background/70 ring-2 ${toneClasses.ring}`}>
+          <Icon name={icon} size={20} className={toneClasses.text} />
+        </div>
       </div>
     </div>
   );

@@ -22,6 +22,8 @@ const AuthenticatedSidebar = ({ isCollapsed = false, userRole = 'admin' }) => {
             ? '/admin-control-center'
             : userRole === 'teacher'
             ? '/teacher-dashboard'
+            : userRole === 'student'
+            ? '/student-dashboard'
             : '/organization-dashboard',
         icon: 'LayoutDashboard',
       },
@@ -38,11 +40,20 @@ const AuthenticatedSidebar = ({ isCollapsed = false, userRole = 'admin' }) => {
     }
 
     if (userRole === 'teacher') {
-      // Slimmed menu for teachers: no Teachers/Students/Reports pages
+      // Slimmed menu for teachers: only what they need
       return [
         ...baseItems,
         { label: 'Evaluations', path: '/evaluations', icon: 'FileText' },
-        { label: 'Settings', path: '/settings', icon: 'Settings' },
+        { label: 'Profile', path: '/profile', icon: 'User' },
+      ];
+    }
+
+    if (userRole === 'student') {
+      // Focused menu for students
+      return [
+        ...baseItems,
+        { label: 'Evaluations', path: '/evaluations', icon: 'FileText' },
+        { label: 'Profile', path: '/profile', icon: 'User' },
       ];
     }
 
@@ -151,10 +162,10 @@ const AuthenticatedSidebar = ({ isCollapsed = false, userRole = 'admin' }) => {
               {!isCollapsed && (
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground truncate">
-                    {user?.email || (userRole === 'admin' ? 'Admin User' : 'Organization User')}
+                    {user?.user_metadata?.name || user?.email || (userRole === 'admin' ? 'Admin User' : 'User')}
                   </p>
                   <p className="text-xs text-muted-foreground truncate">
-                    {userRole === 'admin' ? 'System Administrator' : 'Organization Manager'}
+                    {userRole === 'admin' ? 'System Administrator' : userRole === 'teacher' ? 'Teacher' : userRole === 'student' ? 'Student' : 'Organization Manager'}
                   </p>
                 </div>
               )}
@@ -239,7 +250,7 @@ const AuthenticatedSidebar = ({ isCollapsed = false, userRole = 'admin' }) => {
                         {user?.email || (userRole === 'admin' ? 'Admin User' : 'Organization User')}
                       </p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {userRole === 'admin' ? 'System Administrator' : 'Organization Manager'}
+                        {userRole === 'admin' ? 'System Administrator' : userRole === 'student' ? 'Student' : 'Organization Manager'}
                       </p>
                     </div>
                   </div>

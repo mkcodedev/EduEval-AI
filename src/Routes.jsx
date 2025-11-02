@@ -7,6 +7,7 @@ import NotFound from "pages/NotFound";
 import HomeLanding from './pages/home-landing';
 import ContactSupport from './pages/contact-support';
 import OrganizationDashboard from './pages/organization-dashboard';
+import StudentDashboard from './pages/student-dashboard';
 import AdminControlCenter from './pages/admin-control-center';
 import AuthenticationPortal from './pages/authentication-portal';
 import PricingComparison from './pages/pricing-comparison';
@@ -27,6 +28,7 @@ import TeachersPage from './pages/teachers';
 import StudentsPage from './pages/students';
 import ReportsPage from './pages/reports';
 import OrgSettingsPage from './pages/settings';
+import ProfilePage from './pages/profile';
 import TeacherReviewPage from './pages/teachers/Review';
 
 const Routes = () => {
@@ -51,7 +53,7 @@ const Routes = () => {
         <Route 
           path="/organization-dashboard" 
           element={
-            <ProtectedRoute allowedRoles={['organization', 'teacher', 'student']}>
+            <ProtectedRoute allowedRoles={['organization', 'teacher']}>
               <OrganizationDashboard />
             </ProtectedRoute>
           } 
@@ -59,7 +61,7 @@ const Routes = () => {
         <Route 
           path="/organization-dashboard/:orgId" 
           element={
-            <ProtectedRoute allowedRoles={['organization', 'teacher', 'student']}>
+            <ProtectedRoute allowedRoles={['organization', 'teacher']}>
               <OrganizationDashboard />
             </ProtectedRoute>
           } 
@@ -82,6 +84,15 @@ const Routes = () => {
             </ProtectedRoute>
           } 
         />
+        {/* Student Dashboard */}
+        <Route 
+          path="/student-dashboard" 
+          element={
+            <ProtectedRoute allowedRoles={['student', 'admin']}>
+              <StudentDashboard />
+            </ProtectedRoute>
+          } 
+        />
         {/* Organization sub-pages */}
         <Route 
           path="/evaluations" 
@@ -94,7 +105,7 @@ const Routes = () => {
         <Route 
           path="/teachers" 
           element={
-            <ProtectedRoute allowedRoles={['organization', 'teacher', 'student']}>
+            <ProtectedRoute allowedRoles={['organization']}>
               <TeachersPage />
             </ProtectedRoute>
           }
@@ -102,7 +113,7 @@ const Routes = () => {
         <Route 
           path="/students" 
           element={
-            <ProtectedRoute allowedRoles={['organization', 'teacher', 'student']}>
+            <ProtectedRoute allowedRoles={['organization']}>
               <StudentsPage />
             </ProtectedRoute>
           }
@@ -110,7 +121,7 @@ const Routes = () => {
         <Route 
           path="/reports" 
           element={
-            <ProtectedRoute allowedRoles={['organization', 'teacher', 'student']}>
+            <ProtectedRoute allowedRoles={['organization']}>
               <ReportsPage />
             </ProtectedRoute>
           }
@@ -118,8 +129,17 @@ const Routes = () => {
         <Route 
           path="/settings" 
           element={
-            <ProtectedRoute allowedRoles={['organization', 'teacher', 'student']}>
+            <ProtectedRoute allowedRoles={['organization', 'admin']}>
               <OrgSettingsPage />
+            </ProtectedRoute>
+          }
+        />
+        {/* Profile page for all roles */}
+        <Route 
+          path="/profile" 
+          element={
+            <ProtectedRoute allowedRoles={['teacher', 'organization', 'admin', 'student']}>
+              <ProfilePage />
             </ProtectedRoute>
           }
         />

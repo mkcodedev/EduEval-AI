@@ -33,8 +33,8 @@ const ProtectedRoute = ({ children, allowedRoles = [] }) => {
       const roleRedirects = {
         admin: '/admin-control-center',
         organization: '/organization-dashboard',
-        teacher: '/organization-dashboard',
-        student: '/organization-dashboard'
+        teacher: '/teacher-dashboard',
+        student: '/student-dashboard'
       };
       
       return <Navigate to={roleRedirects[userRole] || '/'} replace />;

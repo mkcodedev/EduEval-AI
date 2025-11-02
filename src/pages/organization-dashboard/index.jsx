@@ -66,7 +66,7 @@ const OrganizationDashboard = () => {
               </div>
               <div className="text-right">
                 <p className="text-sm text-muted-foreground">Welcome back!</p>
-                <p className="text-lg font-semibold text-foreground">{orgName || '—'}</p>
+                <p className="text-lg font-semibold text-foreground">{role === 'teacher' ? (user?.user_metadata?.name || user?.email || '—') : (orgName || '—')}</p>
               </div>
             </div>
           </div>
