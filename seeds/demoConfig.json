@@ -1,0 +1,10 @@
+{
+  "ORG01": {
+    "subjectCount": 6,
+    "studentsCount": 5
+  },
+  "default": {
+    "subjectCount": 4,
+    "studentsCount": 5
+  }
+}

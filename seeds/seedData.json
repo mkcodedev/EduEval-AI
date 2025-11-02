@@ -1,0 +1,78 @@
+{
+  "admin": {
+    "name": "Mohit Saraswat",
+    "email": "admin@mohit.com",
+    "password": "Admin@123",
+    "role": "admin"
+  },
+  "organisations": [
+    {
+      "org_id": "ORG01",
+      "name": "APJ Abdul Kalam University",
+      "email": "apj.u01@gmail.com",
+      "password": "Org@123",
+      "teachers": [
+        { "name": "Dr Anita Verma", "email": "t.apj01@gmail.com", "password": "Teach@123" },
+        { "name": "Prof Kiran Rao", "email": "t.apj02@gmail.com", "password": "Teach@123" }
+      ],
+      "students": [
+        { "name": "Rahul Mehta", "email": "rahul.apj01@gmail.com", "password": "Stud@123" },
+        { "name": "Sneha Kapoor", "email": "sneha.apj02@gmail.com", "password": "Stud@123" },
+        { "name": "Arjun Malhotra", "email": "arjun.apj03@gmail.com", "password": "Stud@123" },
+        { "name": "Priya Saxena", "email": "priya.apj04@gmail.com", "password": "Stud@123" },
+        { "name": "Devansh Nair", "email": "devansh.apj05@gmail.com", "password": "Stud@123" }
+      ]
+    },
+    {
+      "org_id": "ORG02",
+      "name": "Elite Coaching Center",
+      "email": "elite.c02@gmail.com",
+      "password": "Org@123",
+      "teachers": [
+        { "name": "Mr Arvind Sharma", "email": "t.elite01@gmail.com", "password": "Teach@123" },
+        { "name": "Ms Neha Bansal", "email": "t.elite02@gmail.com", "password": "Teach@123" }
+      ],
+      "students": [
+        { "name": "Karan Bhatia", "email": "karan.elite01@gmail.com", "password": "Stud@123" },
+        { "name": "Aisha Siddiqui", "email": "aisha.elite02@gmail.com", "password": "Stud@123" },
+        { "name": "Mohit Singh", "email": "mohit.elite03@gmail.com", "password": "Stud@123" },
+        { "name": "Radhika Joshi", "email": "radhika.elite04@gmail.com", "password": "Stud@123" },
+        { "name": "Tanishq Verma", "email": "tanishq.elite05@gmail.com", "password": "Stud@123" }
+      ]
+    },
+    {
+      "org_id": "ORG03",
+      "name": "Riverside Government College",
+      "email": "riverside.c03@gmail.com",
+      "password": "Org@123",
+      "teachers": [
+        { "name": "Mrs Poonam Goyal", "email": "t.river01@gmail.com", "password": "Teach@123" },
+        { "name": "Mr Shailesh Gupta", "email": "t.river02@gmail.com", "password": "Teach@123" }
+      ],
+      "students": [
+        { "name": "Harshad Kulkarni", "email": "harshad.river01@gmail.com", "password": "Stud@123" },
+        { "name": "Manisha Thakur", "email": "manisha.river02@gmail.com", "password": "Stud@123" },
+        { "name": "Aditya Patil", "email": "aditya.river03@gmail.com", "password": "Stud@123" },
+        { "name": "Shalini Deshmukh", "email": "shalini.river04@gmail.com", "password": "Stud@123" },
+        { "name": "Naman Bhargava", "email": "naman.river05@gmail.com", "password": "Stud@123" }
+      ]
+    },
+    {
+      "org_id": "ORG04",
+      "name": "Shri Ji Baba School",
+      "email": "shribaba.s04@gmail.com",
+      "password": "Org@123",
+      "teachers": [
+        { "name": "Mrs Ritu Chauhan", "email": "t.baba01@gmail.com", "password": "Teach@123" },
+        { "name": "Mr Sandeep Tyagi", "email": "t.baba02@gmail.com", "password": "Teach@123" }
+      ],
+      "students": [
+        { "name": "Gauri Sharma", "email": "gauri.baba01@gmail.com", "password": "Stud@123" },
+        { "name": "Deepak Rawat", "email": "deepak.baba02@gmail.com", "password": "Stud@123" },
+        { "name": "Simran Chouhan", "email": "simran.baba03@gmail.com", "password": "Stud@123" },
+        { "name": "Vikas Jangid", "email": "vikas.baba04@gmail.com", "password": "Stud@123" },
+        { "name": "Ananya Kaushik", "email": "ananya.baba05@gmail.com", "password": "Stud@123" }
+      ]
+    }
+  ]
+}
